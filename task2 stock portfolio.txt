@@ -1,0 +1,39 @@
+import pandas  as pd
+
+stock_prices = {
+    "AAPL" : 200,
+    "TSLA" : 300,
+    "GOOGL" : 2800,
+    "MSFT" : 350,
+    "AMZN" : 4000
+    }
+
+portfolio_list = []
+print(" Welcome to Stock Portfolio Tracker")
+print("Available Stock :",",".join(stock_prices.keys()))
+
+while  True:
+    stock = input("\nEnter stock name (or 'done' to finish):").upper()
+    if stock == 'DONE':
+        break
+    if stock not in stock_prices:
+        print("Stock not found! Try again.")
+        continue
+    qty = int(input(f"Enter quantity of {stock}:"))
+    price = stock_prices[stock]
+    total_value = price* qty
+    portfolio_list.append([stock,qty,price,total_value])
+    
+if portfolio_list:
+        df = pd.DataFrame(portfolio_list,columns=["Stock", "Quantity", "Price", "Total Value"])
+        print("\n" + "="*88)
+        print("YOUR PORTFOLIO")
+        print("="*88)
+        print(df)
+        print("_"*88)
+        print(f"TOTAL INVESTMENT :${df['Total Value'].sum()}")
+        df.to_csv("portfolio.csv", index=False)
+        print("\n portfolio saved as 'portfolio.csv'")
+else :
+        print("No stocks added!")
+                
